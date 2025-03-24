@@ -7,6 +7,9 @@ from docx import Document
 
 from utils import clean_folder_name
 
+VIDEO_FOLDER_PATH_KEY = "video_folder_path"
+QUESTION_FOLDER_PATH_KEY = "question_folder_path"
+
 def create_subfolder_from_html(base_path=".", html_content="", create_folder_videos=False, create_docs_in_videos=False, create_folder_questions=False):
     soup = BeautifulSoup(html_content, "lxml")
     div_element = soup.find("div", class_="sequence-navigation-tabs d-flex flex-grow-1")
@@ -16,24 +19,34 @@ def create_subfolder_from_html(base_path=".", html_content="", create_folder_vid
     else:
         children = soup.find_all("a")
 
+    save_paths = {}
     for i, child in enumerate(children):
-        subfolder_path = os.path.join(base_path, clean_folder_name(f"{i+1}-{child.get('title')}"))
+        subfolder_name = clean_folder_name(f"{i+1}-{child.get('title')}")
+        subfolder_path = os.path.join(base_path, subfolder_name)
         os.makedirs(subfolder_path, exist_ok=True)
         print(f"Created subfolder: {subfolder_path}")
+        save_paths[subfolder_name] = {}
+
         i = 1
         if create_folder_videos:
             videos_folder_name = f"{i}-videos"
-            os.makedirs(os.path.join(subfolder_path, videos_folder_name), exist_ok=True)
+            videos_folder_path = os.path.join(subfolder_path, videos_folder_name)
+            os.makedirs(videos_folder_path, exist_ok=True)
+            
+            save_paths[subfolder_name][VIDEO_FOLDER_PATH_KEY] = videos_folder_path
             docs_in_video_path = os.path.join(subfolder_path, videos_folder_name, "docs.docx")
             if create_docs_in_videos and not os.path.exists(docs_in_video_path):
                 Document().save(docs_in_video_path)
             i += 1
         if create_folder_questions:
             question_folder_name = f"{i}-questions"
-            os.makedirs(os.path.join(subfolder_path, question_folder_name), exist_ok=True)
+            questions_folder_path = os.path.join(subfolder_path, question_folder_name)
+            os.makedirs(questions_folder_path, exist_ok=True)
+            save_paths[subfolder_name][QUESTION_FOLDER_PATH_KEY] = questions_folder_path
             question_file_path = os.path.join(subfolder_path, question_folder_name, "questions.docx")
             if not os.path.exists(question_file_path):
                 Document().save(question_file_path)
+    return save_paths
 
 
 
