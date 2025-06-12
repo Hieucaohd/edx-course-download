@@ -12,16 +12,12 @@ QUESTION_FOLDER_PATH_KEY = "question_folder_path"
 
 def create_subfolder_from_html(base_path=".", html_content="", create_folder_videos=False, create_docs_in_videos=False, create_folder_questions=False):
     soup = BeautifulSoup(html_content, "lxml")
-    div_element = soup.find("div", class_="sequence-navigation-tabs d-flex flex-grow-1")
-    if div_element:
-        # Lấy tất cả phần tử con bên trong thẻ div
-        children = div_element.find_all(recursive=False)  # recursive=False chỉ lấy phần tử con trực tiếp
-    else:
-        children = soup.find_all("a")
+        
+    children = soup.find_all('span', class_='small normal-weight')
 
     save_paths = {}
     for i, child in enumerate(children):
-        subfolder_name = clean_folder_name(f"{i+1}-{child.get('title')}")
+        subfolder_name = clean_folder_name(f"{i+1}-{child.get_text(strip=True)}")
         subfolder_path = os.path.join(base_path, subfolder_name)
         os.makedirs(subfolder_path, exist_ok=True)
         print(f"Created subfolder: {subfolder_path}")
@@ -47,7 +43,6 @@ def create_subfolder_from_html(base_path=".", html_content="", create_folder_vid
             if not os.path.exists(question_file_path):
                 Document().save(question_file_path)
     return save_paths
-
 
 
 if __name__ == "__main__":
