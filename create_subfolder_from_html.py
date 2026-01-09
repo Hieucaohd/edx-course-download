@@ -6,22 +6,29 @@ from bs4 import BeautifulSoup
 from docx import Document
 
 from utils import clean_folder_name
+from config import ConfigHtmlElementClass
 
 VIDEO_FOLDER_PATH_KEY = "video_folder_path"
 QUESTION_FOLDER_PATH_KEY = "question_folder_path"
+SUB_FOLDER_PATH_KEY = "sub_folder_path"
 
 def create_subfolder_from_html(base_path=".", html_content="", create_folder_videos=False, create_docs_in_videos=False, create_folder_questions=False):
     soup = BeautifulSoup(html_content, "lxml")
-        
-    children = soup.find_all('span', class_='small normal-weight')
+    
+    # with open("abc.html", "w", encoding="utf-8") as file:
+    #     file.write(html_content)
+    children = soup.find_all('span', class_=ConfigHtmlElementClass.get_beautiful_soup_class(ConfigHtmlElementClass.SPAN_SUB_TITLE_CLASS))
 
     save_paths = {}
+    
+    # print(children)
     for i, child in enumerate(children):
         subfolder_name = clean_folder_name(f"{i+1}-{child.get_text(strip=True)}")
         subfolder_path = os.path.join(base_path, subfolder_name)
         os.makedirs(subfolder_path, exist_ok=True)
         print(f"Created subfolder: {subfolder_path}")
         save_paths[subfolder_name] = {}
+        save_paths[subfolder_name][SUB_FOLDER_PATH_KEY] = subfolder_path
 
         i = 1
         if create_folder_videos:

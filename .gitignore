@@ -173,7 +173,11 @@ cython_debug/
 # PyPI configuration file
 .pypirc
 
-Financial Accounting/
-Foundations of Modern Finance I/
-Foundations of Modern Finance II/
-Mathematical Methods for Quantitative Finance/
+1- Foundations of Modern Finance I
+2- Foundations of Modern Finance II
+3- Financial Accounting
+3- Financial Accounting Backup
+4- Mathematical Methods for Quantitative Finance
+5- Derivatives Markets Advanced Modeling and Strategies
+tmp_screen_shot
+*.rar
