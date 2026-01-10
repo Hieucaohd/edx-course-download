@@ -23,8 +23,9 @@ class ConfigHtmlElementClass:
     SPAN_SUB_TITLE_CLASS = "small normal-weight"
     CANCEL_ADVERTISEMENT_BUTTON_CLASS = "btn-icon btn-icon-inverse-primary btn-icon-md pgn__modal-close-button"
     # BUTTON_EXPAND_SUB_TITLE_PANEL = "btn-icon btn-icon-primary btn-icon-md outline-sidebar-toggle-btn icon-hover"
-    BUTTON_EXPAND_SUB_TITLE_PANEL = "btn-icon btn-icon-primary btn-icon-md outline-sidebar-toggle-btn flex-shrink-0 text-dark bg-light-200 rounded-0"
-    BUTTON_EXPAND_SUB_TITLE_PANEL = "btn-icon btn-icon-primary btn-icon-md outline-sidebar-toggle-btn flex-shrink-0 text-dark bg-light-200 rounded-0"
+    # BUTTON_EXPAND_SUB_TITLE_PANEL = "btn-icon btn-icon-primary btn-icon-md outline-sidebar-toggle-btn flex-shrink-0 text-dark bg-light-200 rounded-0"
+    # BUTTON_EXPAND_SUB_TITLE_PANEL = "btn-icon btn-icon-primary btn-icon-md outline-sidebar-toggle-btn flex-shrink-0 text-dark bg-light-200 rounded-0"
+    BUTTON_EXPAND_SUB_TITLE_PANEL = "btn-icon btn-icon-primary btn-icon-md outline-sidebar-toggle-btn icon-hover"
     
     @classmethod
     def get_selenium_class(cls, class_name):

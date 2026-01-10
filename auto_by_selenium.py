@@ -18,7 +18,10 @@ from selenium.webdriver.common.keys import Keys
 from PIL import Image
 from selenium.webdriver.common.action_chains import ActionChains
 from concurrent.futures import ThreadPoolExecutor
-
+from webdriver_manager.chrome import ChromeDriverManager
+from webdriver_manager.microsoft import EdgeChromiumDriverManager
+from selenium.webdriver.chrome.service import Service as ChromeService
+from selenium.webdriver.edge.service import Service as EdgeService
 from config import ConfigHtmlElementClass
 
 
@@ -481,16 +484,35 @@ def save_for_question(driver, source_folder):
 
 
 def generate_driver(option):
+    os.makedirs("./tmp_screen_shot", exist_ok=True)
     if option == "chrome":
         options = webdriver.ChromeOptions()
         options.debugger_address = "localhost:9222"
-        driver = webdriver.Chrome(options=options)
-        return driver
+        driver_path = ChromeDriverManager().install()
+        # webdriver-manager sometimes returns a metadata file path; extract the actual executable
+        if not driver_path.endswith('.exe'):
+            driver_path = os.path.join(os.path.dirname(driver_path), 'chromedriver.exe')
+        print(f"DEBUG: ChromeDriver path: {driver_path}")
+        if os.path.exists(driver_path):
+            print(f"DEBUG: Driver exists, size: {os.path.getsize(driver_path)} bytes")
+        return webdriver.Chrome(
+            service=ChromeService(driver_path),
+            options=options
+        )
     elif option == "edge":
         options = webdriver.EdgeOptions()
         options.debugger_address = "localhost:9223"
-        driver = webdriver.Edge(options=options)
-        return driver
+        driver_path = EdgeChromiumDriverManager().install()
+        # webdriver-manager sometimes returns a metadata file path; extract the actual executable
+        if not driver_path.endswith('.exe'):
+            driver_path = os.path.join(os.path.dirname(driver_path), 'msedgedriver.exe')
+        print(f"DEBUG: EdgeDriver path: {driver_path}")
+        if os.path.exists(driver_path):
+            print(f"DEBUG: Driver exists, size: {os.path.getsize(driver_path)} bytes")
+        return webdriver.Edge(
+            service=EdgeService(driver_path),
+            options=options
+        )
 
 
 if __name__ == "__main__":

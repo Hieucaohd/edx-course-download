@@ -118,17 +118,19 @@ driver = generate_driver("chrome")
 # save_for_welcome(driver, os.path.join(welcome_folder, "4 - Financial Assistance"))
 # save_for_welcome(driver, os.path.join(welcome_folder, "5 - Pre-Course Checklist"))
 
-# module_folder = r"3- Financial Accounting\7 - Module 5- Acquisitions"
+# module_folder = r"3- Financial Accounting\11 - Module 9 Banks"
 # save_for_overview(driver, os.path.join(module_folder, "1 - Overview"))
 # save_for_lecture(driver, os.path.join(module_folder, "2 - Lecture"))
 # save_for_recitation(driver, os.path.join(module_folder, "3 - Recitation"))
 # save_for_question(driver, os.path.join(module_folder, "4 - Problem Set"))
 
-module_folder = r"3- Financial Accounting\7 - Module 5- Acquisitions"
-save_for_overview(driver, os.path.join(module_folder, "1 - Overview"))
-save_for_lecture(driver, os.path.join(module_folder, "2 - Lecture Part A"))
-save_for_recitation(driver, os.path.join(module_folder, "3 - Recitation Part A"))
-save_for_lecture(driver, os.path.join(module_folder, "4 - Lecture Part B"))
-save_for_recitation(driver, os.path.join(module_folder, "5 - Recitation Part B"))
+# module_folder = r"3- Financial Accounting\8 - Module 6 Introductory FSA (Part A) And Income Taxes (Part B)"
+# save_for_overview(driver, os.path.join(module_folder, "1 - Overview"))
+# save_for_lecture(driver, os.path.join(module_folder, "2 - Lecture Part A"))
+# save_for_recitation(driver, os.path.join(module_folder, "3 - Recitation Part A"))
+# save_for_lecture(driver, os.path.join(module_folder, "4 - Lecture Part B"))
+# save_for_recitation(driver, os.path.join(module_folder, "5 - Recitation Part B"))
 
 
+module_folder = r"3- Financial Accounting\12 - Preparing for the Exam"
+save_for_overview(driver, os.path.join(module_folder, "Preparing for the Exam"))
